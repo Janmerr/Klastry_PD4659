@@ -1,0 +1,31 @@
+ls $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar
+   43  echo "hello world hello hadoop" > input.txt
+   44  hdfs dfs -mkdir -p /user/ubuntu/input
+   45  hdfs dfs -put input.txt /user/ubuntu/input/'
+asda
+   46  hdfs dfs -put input.txt /user/ubuntu/input/
+   47  hdfs dfs -ls /user/ubuntu/input
+   48  hadoop jar /usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar wordcount /user/ubuntu/input /user/ubuntu/output
+   49  hdfs dfs -ls /user/ubuntu/output
+   50  hdfs dfs -cat /user/ubuntu/output/part-r-00000
+   51  cat <<EOL > numbers.txt
+42
+17
+8
+99
+23
+1
+56
+EOL
+
+   52  hdfs dfs -mkdir -p /input
+   53  hdfs dfs -put numbers.txt /input/
+   54  hdfs dfs -ls /input
+   55  nano mapper.py
+   56  chmod +x mapper.py
+   57  nano reducer.py
+   58  chmod +x reducer.py
+   59  /usr/local/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.3.6.jar
+   60  ls $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar
+   61  hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.3.6.jar   -mapper mapper.py   -reducer reducer.py   -input /input   -output /output
+   62  hdfs dfs -cat /output/part-00000
